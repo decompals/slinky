@@ -114,8 +114,8 @@ jobs:
       - name: Install Rust
         run: |
           rustup target add ${{ matrix.builder.target }}
-          rustup update --no-self-update ${{ matrix.rust_version }}-${{ matrix.builder.target }}
-          rustup default ${{ matrix.rust_version }}-${{ matrix.builder.target }}
+          rustup update --no-self-update ${{ matrix.rust_version }}
+          rustup default ${{ matrix.rust_version }}
 
       - name: Run tests
         run: cargo test --workspace --target ${{ matrix.builder.target }}
