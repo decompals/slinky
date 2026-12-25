@@ -23,9 +23,9 @@ The document is composed by the following top-level attributes:
 ## Example
 
 The following example corresponds to the
-[`basic_example.yaml`](../../tests_cases/basic_example.yaml) from the test
+[`basic_example.yaml`](../../tests/test_cases/basic_example.yaml) from the test
 cases, while
-[`basic_example.ld`](../../tests_cases/basic_example.ld) is how the output
+[`basic_example.ld`](../../tests/test_cases/basic_example.ld) is how the output
 linker script looks like.
 
 ```yaml
