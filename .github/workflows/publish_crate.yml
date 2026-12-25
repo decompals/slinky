@@ -118,7 +118,7 @@ jobs:
           rustup self update
           rustup toolchain install --no-self-update ${{ matrix.rust_version }}
           rustup update --no-self-update ${{ matrix.rust_version }}
-          rustup default --no-self-update ${{ matrix.rust_version }}
+          rustup default ${{ matrix.rust_version }}
           rustup target add ${{ matrix.builder.target }}
 
       - name: Run tests
