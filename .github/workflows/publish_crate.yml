@@ -1,6 +1,17 @@
 name: Build and upload Rust crate
 
-on: [push, pull_request]
+permissions:
+  contents: read
+
+on: 
+  push:
+  pull_request:
+
+env:
+  RUST_BACKTRACE: 1
+  CARGO_TERM_COLOR: always
+  CLICOLOR: 1
+  CARGO_INCREMENTAL: 0
 
 jobs:
   check_fmt:
@@ -11,11 +22,8 @@ jobs:
       - name: Checkout reposistory
         uses: actions/checkout@main
 
-      - name: Setup Rust toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          override: true
+      - name: Install Rust
+        run: rustup update --no-self-update stable && rustup default stable
 
       - name: Check format
         run: cargo fmt --check
@@ -28,11 +36,8 @@ jobs:
       - name: Checkout reposistory
         uses: actions/checkout@main
 
-      - name: Setup Rust toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          override: true
+      - name: Install Rust
+        run: rustup update --no-self-update stable && rustup default stable
 
       - name: Setup clippy
         run: rustup component add clippy
@@ -54,7 +59,7 @@ jobs:
 
 
   test_and_release:
-    name: Test / Release ${{ matrix.builder.target }}
+    name: Test / Release ${{ rust_version }}-${{ matrix.builder.target }}
     runs-on: ${{ matrix.builder.runner }}
 
     strategy:
@@ -92,6 +97,10 @@ jobs:
             runner: ubuntu-22.04,
           }
         ]
+        rust_version:
+          - stable
+          - beta
+          - nightly
 
     steps:
       - name: Checkout repo
@@ -101,6 +110,9 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.builder.target }}
+
+      - name: Install Rust
+        run: rustup update --no-self-update ${{ matrix.rust_version }}-${{ matrix.builder.target }} && rustup default ${{ matrix.rust_version }}-${{ matrix.builder.target }}
 
       - name: Run tests
         run: cargo test --workspace --target ${{ matrix.builder.target }}
@@ -151,11 +163,8 @@ jobs:
       - name: Checkout reposistory
         uses: actions/checkout@main
 
-      - name: Setup Rust toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          override: true
+      - name: Install Rust
+        run: rustup update --no-self-update stable && rustup default stable
 
       - name: Build Rust package
         run: cargo build --release --workspace
