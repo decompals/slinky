@@ -119,10 +119,10 @@ jobs:
           rustup update --no-self-update --force-non-host ${{ matrix.rust_version }}
 
       - name: Run tests
-        run: cargo test +${{ matrix.rust_version }} --workspace --target ${{ matrix.builder.target }}
+        run: cargo +${{ matrix.rust_version }} test --workspace --target ${{ matrix.builder.target }}
 
       - name: Build cli
-        run: cargo build +${{ matrix.rust_version }} --release --bins --target ${{ matrix.builder.target }}
+        run: cargo +${{ matrix.rust_version }} build --release --bins --target ${{ matrix.builder.target }}
 
       - name: Move files for packaging (unix)
         if: matrix.builder.name == 'linux' || matrix.builder.name == 'mac'
