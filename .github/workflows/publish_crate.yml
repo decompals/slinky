@@ -114,9 +114,9 @@ jobs:
       - name: Install Rust
         run: |
           rustup self update
-          rustup target add ${{ matrix.builder.target }}
           rustup toolchain install --no-self-update --force-non-host ${{ matrix.rust_version }}
           rustup update --no-self-update --force-non-host ${{ matrix.rust_version }}
+          rustup target add ${{ matrix.builder.target }}
 
       - name: Run tests
         run: cargo +${{ matrix.rust_version }} test --workspace --target ${{ matrix.builder.target }}
