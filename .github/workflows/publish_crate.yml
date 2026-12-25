@@ -114,8 +114,9 @@ jobs:
       - name: Install Rust
         # The order of these commands seem to be very precise.
         # Different order doesn't seem to work at all for some niche combos like nightly musl.
+        #
+        # rustup self update is disabled for macos.
         run: |
-          rustup self update
           rustup toolchain install --no-self-update ${{ matrix.rust_version }}
           rustup update --no-self-update ${{ matrix.rust_version }}
           rustup default ${{ matrix.rust_version }}
